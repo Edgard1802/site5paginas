@@ -1,0 +1,281 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+background-color: #11141a; 
+color: #ffffff;
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+padding: 20px;
+}
+
+
+.container {
+background-color: #161a23;
+width: 100%;
+max-width: 450px;
+min-height: 600px;
+border-radius: 20px;
+padding: 30px 20px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+display: flex;
+flex-direction: column;
+align-items: center;
+position: relative;
+}
+
+@media (min-width: 768px) {
+.wide-container {
+max-width: 800px;
+}
+}
+
+
+.header-navigation {
+width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+}
+
+.icon-btn {
+background: none;
+border: none;
+color: #e5d4bc;
+font-size: 20px;
+cursor: pointer;
+text-decoration: none;
+}
+
+
+.logo-main {
+width: 180px;
+margin-bottom: 20px;
+display: block;
+}
+
+.logo-top {
+width: 40px;
+}
+
+h1, h2 {
+color: #ffffff;
+font-weight: 500;
+margin-bottom: 25px;
+text-align: center;
+}
+
+.welcome-text {
+font-size: 1.2rem;
+margin-bottom: 40px;
+}
+
+
+.form-group {
+width: 100%;
+margin-bottom: 18px;
+display: flex;
+flex-direction: column;
+}
+
+.form-group label {
+font-size: 0.85rem;
+color: #a0a5b5;
+margin-bottom: 6px;
+padding-left: 5px;
+}
+
+.form-group input {
+background-color: #e8e2da; 
+border: none;
+border-radius: 12px;
+padding: 14px;
+font-size: 1rem;
+color: #222;
+width: 100%;
+outline: none;
+}
+
+
+.btn-primary {
+background-color: #e8e2da;
+color: #222;
+border: none;
+border-radius: 12px;
+padding: 14px;
+font-size: 1rem;
+font-weight: bold;
+width: 100%;
+cursor: pointer;
+transition: background 0.2s;
+text-align: center;
+text-decoration: none;
+display: block;
+margin-bottom: 12px;
+}
+
+.btn-primary:hover {
+background-color: #d1caba;
+}
+
+.btn-secondary {
+background: none;
+border: none;
+color: #a0a5b5;
+font-size: 0.85rem;
+cursor: pointer;
+text-decoration: none;
+margin-top: 10px;
+}
+
+.btn-secondary:hover {
+color: #ffffff;
+}
+
+
+.search-container {
+width: 100%;
+position: relative;
+margin-bottom: 25px;
+}
+
+.search-bar {
+width: 100%;
+background-color: #e8e2da;
+border: none;
+border-radius: 25px;
+padding: 12px 40px 12px 20px;
+font-size: 0.9rem;
+color: #222;
+outline: none;
+}
+
+.search-icon {
+position: absolute;
+right: 15px;
+top: 50%;
+transform: translateY(-50%);
+color: #666;
+}
+
+
+.products-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 15px;
+width: 100%;
+}
+
+@media (min-width: 500px) {
+.products-grid {
+grid-template-columns: repeat(4, 1fr);
+}
+}
+
+.product-card {
+background-color: #e8e2da;
+border-radius: 12px;
+aspect-ratio: 3/4;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 10px;
+text-decoration: none;
+color: #444;
+font-size: 0.8rem;
+text-align: center;
+font-weight: bold;
+transition: transform 0.2s;
+}
+
+.product-card:hover {
+transform: scale(1.03);
+}
+
+
+.product-details-layout {
+display: flex;
+flex-direction: column;
+width: 100%;
+gap: 20px;
+}
+
+@media (min-width: 768px) {
+.product-details-layout {
+flex-direction: row;
+}
+.product-image-side {
+flex: 1;
+}
+.product-info-side {
+flex: 1;
+}
+}
+
+.big-product-image {
+background-color: #e8e2da;
+width: 100%;
+aspect-ratio: 1/1;
+border-radius: 15px;
+display: flex;
+justify-content: center;
+align-items: center;
+color: #444;
+font-weight: bold;
+margin-bottom: 15px;
+}
+
+.product-title {
+font-size: 1.5rem;
+color: #fff;
+margin-bottom: 5px;
+text-align: left;
+}
+
+.product-desc {
+color: #a0a5b5;
+font-size: 0.9rem;
+margin-bottom: 20px;
+}
+
+/* Grade de Tamanhos */
+.size-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 10px;
+margin-bottom: 25px;
+}
+
+.size-btn {
+background-color: #e8e2da;
+border: none;
+border-radius: 8px;
+padding: 12px;
+font-size: 0.9rem;
+cursor: pointer;
+font-weight: bold;
+color: #222;
+}
+
+.size-btn:hover {
+background-color: #c5bdae;
+}
+
+
+.group-footer {
+margin-top: auto;
+padding-top: 20px;
+font-size: 0.75rem;
+color: #52596d;
+text-align: center;
+width: 100%;
+border-top: 1px solid #232936;
+}

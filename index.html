@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulse - Loja Oficial</title>
+<style>
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+background-color: #11141a; /* Fundo escuro do Figma */
+color: #ffffff;
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+padding: 20px;
+}
+
+
+.container {
+background-color: #161a23;
+width: 100%;
+max-width: 450px;
+min-height: 650px;
+border-radius: 20px;
+padding: 30px 20px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+display: flex;
+flex-direction: column;
+align-items: center;
+position: relative;
+}
+
+/* Responsividade para telas maiores (PC/Tablet) nas páginas de conteúdo */
+@media (min-width: 768px) {
+.wide-screen {
+max-width: 850px !important;
+}
+}
+
+
+
+.page {
+display: none;
+width: 100%;
+flex-direction: column;
+align-items: center;
+flex-grow: 1;
+}
+
+/* Mostra a página inicial por padrão, ou a página que tiver a ID na URL */
+#bem-vindo { display: flex; }
+#cadastro:target, #login:target, #menu:target, #produto:target {
+display: flex;
+}
+/* Esconde a home quando outra página estiver ativa */
+#cadastro:target ~ #bem-vindo,
+#login:target ~ #bem-vindo,
+#menu:target ~ #bem-vindo,
+#produto:target ~ #bem-vindo {
+display: none;
+}
+
+
+.header-navigation {
+width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 25px;
+}
+
+.icon-btn {
+color: #e8e2da;
+font-size: 1.3rem;
+text-decoration: none;
+background: none;
+border: none;
+cursor: pointer;
+}
+
+.logo-main {
+width: 190px;
+margin: 40px 0;
+}
+
+.logo-top {
+width: 45px;
+}
+
+h1, h2 {
+font-weight: 500;
+margin-bottom: 25px;
+text-align: center;
+}
+
+.welcome-text {
+font-size: 1.3rem;
+margin-top: 20px;
+}
+
+/* Formulários e Inputs */
+.form-group {
+width: 100%;
+margin-bottom: 16px;
+display: flex;
+flex-direction: column;
+}
+
+.form-group label {
+font-size: 0.85rem;
+color: #a0a5b5;
+margin-bottom: 6px;
+padding-left: 4px;
+}
+
+.form-group input {
+background-color: #e8e2da; /* Creme claro dos inputs do Figma */
+border: none;
+border-radius: 12px;
+padding: 14px;
+font-size: 1rem;
+color: #111;
+width: 100%;
+outline: none;
+}
+
+/* Botões */
+.btn-primary {
+background-color: #e8e2da;
+color: #111;
+border: none;
+border-radius: 12px;
+padding: 14px;
+font-size: 1rem;
+font-weight: bold;
+width: 100%;
+cursor: pointer;
+text-align: center;
+text-decoration: none;
+display: block;
+margin-bottom: 12px;
+transition: background 0.2s;
+}
+
+.btn-primary:hover {
+background-color: #d1caba;
+}
+
+.btn-outline {
+background: none;
+border: 2px solid #e8e2da;
+color: #e8e2da;
+}
+
+.btn-secondary {
+background: none;
+border: none;
+color: #a0a5b5;
+font-size: 0.85rem;
+cursor: pointer;
+text-decoration: none;
+margin-top: 10px;
+}
+
+/* Barra de Busca */
+.search-container {
+width: 100%;
+position: relative;
+margin-bottom: 25px;
+}
+
+.search-bar {
+width: 100%;
+background-color: #e8e2da;
+border: none;
+border-radius: 25px;
+padding: 12px 40px 12px 20px;
+font-size: 0.9rem;
+outline: none;
+}
+
+.search-icon {
+position: absolute;
+right: 18px;
+top: 50%;
+transform: translateY(-50%);
+color: #555;
+}
+
+/* (Página 4) */
+.products-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 15px;
+width: 100%;
+}
+
+@media (min-width: 600px) {
+.products-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.product-card {
+background-color: #e8e2da;
+border-radius: 12px;
+aspect-ratio: 3/4;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 10px;
+color: #333;
+font-size: 0.85rem;
+font-weight: bold;
+text-decoration: none;
+transition: transform 0.2s;
+}
+
+.product-card:hover { transform: scale(1.03); }
+
+/* (Página 5) */
+.product-layout {
+display: flex;
+flex-direction: column;
+width: 100%;
+gap: 20px;
+}
+
+@media (min-width: 768px) {
+.product-layout { flex-direction: row; }
+.prod-left, .prod-right { flex: 1; }
+}
+
+.big-prod-img {
+background-color: #e8e2da;
+width: 100%;
+aspect-ratio: 1/1;
+border-radius: 15px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #333;
+font-weight: bold;
+margin-bottom: 15px;
+}
+
+.prod-title { text-align: left; margin-bottom: 5px; font-size: 1.6rem; }
+.prod-desc { color: #a0a5b5; font-size: 0.9rem; margin-bottom: 20px; }
+
+.size-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 10px;
+margin-bottom: 20px;
+}
+
+.size-btn {
+background-color: #e8e2da;
+border: none;
+border-radius: 8px;
+padding: 12px;
+font-weight: bold;
+cursor: pointer;
+}
+
+/*RODAPÉ OBRIGATÓRIO (IDENTIFICAÇÃO DO GRUPO NO GITHUB) */
+.group-footer {
+margin-top: auto;
+padding-top: 25px;
+font-size: 0.75rem;
+color: #52596d;
+text-align: center;
+width: 100%;
+border-top: 1px solid #232936;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="main-container">
+
+<section id="cadastro" class="page">
+<h1>Cadastro</h1>
+<form action="#menu" style="width: 100%;">
+<div class="form-group">
+<label for="reg-nome">Nome</label>
+<input type="text" id="reg-nome" required>
+</div>
+<div class="form-group">
+<label for="reg-email">Email</label>
+<input type="email" id="reg-email" required>
+</div>
+<div class="form-group">
+<label for="reg-tel">Telefone</label>
+<input type="tel" id="reg-tel" required>
+</div>
+<div class="form-group">
+<label for="reg-senha">Criar senha</label>
+<input type="password" id="reg-senha" required>
+</div>
+<button type="submit" class="btn-primary" style="margin-top: 20px;">Continuar</button>
+</form>
+<a href="#bem-vindo" class="btn-secondary">Voltar para o Início</a>
+</section>
+
+
+<section id="login" class="page">
+<h1>Login</h1>
+<form action="#menu" style="width: 100%;">
+<div class="form-group">
+<label for="log-email">Email</label>
+<input type="email" id="log-email" required>
+</div>
+<div class="form-group">
+<label for="log-senha">Senha</label>
+<input type="password" id="log-senha" required>
+</div>
+<div class="form-group">
+<label for="log-conf">Confirmar senha</label>
+<input type="password" id="log-conf" required>
+</div>
+<button type="submit" class="btn-primary" style="margin-top: 35px;">Continuar</button>
+</form>
+<a href="#cadastro" class="btn-secondary">Não tem conta? Cadastre-se</a>
+</section>
+<img src="assets/img/logo.png" alt="Pulse Logo" class="logo-main" style="display: none;"> <!-- Logo escondida para pré-carregamento -->
+
+
+<section id="menu" class="page">
+<div class="header-navigation">
+<a href="#bem-vindo"><img src="logo.png" alt="Pulse Logo" class="logo-top"></a>
+<h2>Menu Inicial</h2>
+<a href="#menu" class="icon-btn">🛒</a>
+</div>
+
+<div class="search-container">
+<input type="text" class="search-bar" placeholder="Pesquisar">
+<span class="search-icon">🔍</span>
+</div>
+
+<div class="products-grid">
+<a href="#produto" class="product-card">imagem<br>produto</a>
+<a href="#produto" class="product-card">imagem<br>produto</a>
+<a href="#produto" class="product-card">imagem<br>produto</a>
+<a href="#produto" class="product-card">imagem<br>produto</a>
+<a href="#produto" class="product-card">imagem<br>produto</a>
+<a href="#produto" class="product-card">imagem<br>produto</a>
+<a href="#produto" class="product-card">imagem<br>produto</a>
+<a href="#produto" class="product-card">imagem<br>produto</a>
+</div>
+</section>
+
+
+<section id="produto" class="page">
+<div class="header-navigation">
+<a href="#menu" class="icon-btn">⬅ Voltar</a>
+<a href="#menu" class="icon-btn">🛒</a>
+</div>
+
+<div class="product-layout">
+<div class="prod-left">
+<div class="big-prod-img">imagem produto</div>
+<a href="#menu" class="btn-primary">comprar</a>
+<a href="#menu" class="btn-primary btn-outline">adicionar ao carrinho</a>
+</div>
+
+<div class="prod-right">
+<h2 class="prod-title">Produto X</h2>
+<p class="prod-desc">Breve descrição...</p>
+
+<div class="size-grid">
+<button class="size-btn">38</button>
+<button class="size-btn">41</button>
+<button class="size-btn">39</button>
+<button class="size-btn">42</button>
+<button class="size-btn">40</button>
+<button class="size-btn">43</button>
+</div>
+</div>
+</div>
+</section>
+
+
+<section id="bem-vindo" class="page">
+<p class="welcome-text">Bem Vindo a Pulse</p>
+
+<img src="logo.png" alt="Pulse Logo" class="logo-main">
+
+<div style="width: 100%; margin-top: 10px;">
+<a href="#cadastro" class="btn-primary">Cadastro</a>
+<a href="#login" class="btn-primary">Login</a>
+</div>
+<a href="#login" class="btn-secondary">Esqueceu a senha?</a>
+</section>
+
+
+<footer class="group-footer">
+Integrantes: Seu Nome, Nome Amigo 1, Nome Amigo 2 <br>
+Projeto Pulse &copy; 2026 - Arte Digital / HTML5 & CSS3
+</footer>
+
+</div>
+
+<script>
+window.addEventListener('hashchange', function() {
+const container = document.getElementById('main-container');
+if(window.location.hash === '#menu' || window.location.hash === '#produto') {
+container.classList.add('wide-screen');
+} else {
+container.classList.remove('wide-screen');
+}
+});
+// Executa na primeira carga da página também
+if(window.location.hash === '#menu' || window.location.hash === '#produto') {
+document.getElementById('main-container').classList.add('wide-screen');
+}
+</script>
+</body>
+</html>
